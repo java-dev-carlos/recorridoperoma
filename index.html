@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Un recorrido por Roma – Tu guía en español en la Ciudad Eterna</title>
+  <meta name="description" content="Somos Desiree y Davide, una familia italo-cubana que te acompaña a descubrir Roma en español. City tours personalizados, minibús privado y transfer desde Civitavecchia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Lato', sans-serif;
+      color: #2c1a0e;
+      background: #fdf8f2;
+      line-height: 1.7;
+    }
+
+    /* ─── VARIABLES ─────────────────────────────────────────── */
+    :root {
+      --terracotta: #b5451b;
+      --terracotta-dark: #8a3214;
+      --gold: #c9963a;
+      --gold-light: #e8c97e;
+      --cream: #fdf8f2;
+      --stone: #f0e8d8;
+      --dark: #2c1a0e;
+      --mid: #5c3d2a;
+      --light-text: #7a5c42;
+    }
+
+    /* ─── NAVIGATION ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 2rem;
+      background: rgba(44, 26, 14, 0.88);
+      backdrop-filter: blur(8px);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: #fff; font-weight: 300; }
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #e8ddd0;
+      text-decoration: none;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* ─── HERO ───────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 580px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      background: url('1000111604.jpg') center center / cover no-repeat;
+      transform: scale(1.04);
+      transition: transform 8s ease-out;
+    }
+    .hero:hover .hero-img { transform: scale(1); }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(20, 10, 4, 0.45) 0%,
+        rgba(20, 10, 4, 0.62) 60%,
+        rgba(20, 10, 4, 0.80) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      padding: 1rem 2rem;
+      color: #fff;
+    }
+    .hero-eyebrow {
+      font-size: 0.82rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: #ede0d0;
+      max-width: 500px;
+      margin: 0 auto 2.2rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2.4rem;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--terracotta);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--terracotta-dark); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.7);
+      margin-left: 1rem;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.15); }
+
+    /* ─── SECTIONS SHARED ────────────────────────────────────── */
+    section { padding: 5rem 1.5rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      color: var(--dark);
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+    .section-title em { font-style: italic; color: var(--terracotta); }
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--terracotta), var(--gold));
+      margin-bottom: 1.8rem;
+    }
+
+    /* ─── ABOUT ──────────────────────────────────────────────── */
+    #nosotros { background: var(--cream); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+    .about-photos img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 2px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .about-photos img:first-child {
+      grid-column: 1 / -1;
+      height: 260px;
+    }
+    .about-text p {
+      color: var(--mid);
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+    .about-highlight {
+      background: var(--stone);
+      border-left: 4px solid var(--gold);
+      padding: 1rem 1.4rem;
+      margin: 1.5rem 0;
+      border-radius: 0 4px 4px 0;
+      font-style: italic;
+      color: var(--dark);
+      font-size: 1.05rem;
+    }
+
+    /* ─── SERVICES ───────────────────────────────────────────── */
+    #servicios { background: var(--stone); }
+    .services-intro {
+      max-width: 680px;
+      color: var(--mid);
+      font-size: 1.05rem;
+      margin-bottom: 3rem;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .service-card {
+      background: var(--cream);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.14);
+    }
+    .service-card-img {
+      height: 220px;
+      overflow: hidden;
+    }
+    .service-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .service-card:hover .service-card-img img { transform: scale(1.06); }
+    .service-card-body { padding: 1.6rem; }
+    .service-card-icon {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+    .service-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--dark);
+      margin-bottom: 0.8rem;
+    }
+    .service-card-text {
+      color: var(--mid);
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+
+    /* ─── TOUR ITINERARY ─────────────────────────────────────── */
+    #itinerario { background: var(--dark); color: #f0e4d0; }
+    #itinerario .section-title { color: #f0e4d0; }
+    #itinerario .section-title em { color: var(--gold-light); }
+    #itinerario .divider { background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+    .itinerary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .itinerary-intro {
+      color: #c9b89e;
+      font-size: 1.02rem;
+      margin-bottom: 2rem;
+      line-height: 1.75;
+    }
+    .stops-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .stops-list li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.7rem 1rem;
+      background: rgba(255,255,255,0.06);
+      border-radius: 3px;
+      border-left: 3px solid var(--gold);
+      font-size: 1rem;
+      color: #e8d8c4;
+      transition: background 0.2s;
+    }
+    .stops-list li:hover { background: rgba(255,255,255,0.1); }
+    .stop-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      min-width: 28px;
+      text-align: center;
+    }
+    .itinerary-img {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+    }
+    .itinerary-img img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+    .itinerary-img-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      padding: 2rem 1.2rem 1rem;
+      color: #ede0d0;
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    /* ─── VEHICLES ───────────────────────────────────────────── */
+    #vehiculos { background: var(--cream); }
+    .vehicles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .vehicle-card {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      background: var(--stone);
+      border-radius: 4px;
+      border-top: 4px solid var(--terracotta);
+    }
+    .vehicle-icon { font-size: 2.8rem; margin-bottom: 0.8rem; }
+    .vehicle-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    .vehicle-text { color: var(--mid); font-size: 0.95rem; }
+
+    /* ─── GALLERY ────────────────────────────────────────────── */
+    #galeria { background: var(--stone); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 200px;
+      gap: 0.6rem;
+    }
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 2px;
+      cursor: pointer;
+      position: relative;
+    }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gallery-item:nth-child(5) { grid-column: span 2; }
+    .gallery-item:nth-child(9) { grid-column: span 2; grid-row: span 2; }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(181, 69, 27, 0);
+      transition: background 0.3s;
+    }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-item:hover::after { background: rgba(181, 69, 27, 0.15); }
+
+    /* ─── LIGHTBOX ───────────────────────────────────────────── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(10, 5, 2, 0.93);
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 3px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 1.2rem;
+      right: 1.5rem;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+    .lightbox-close:hover { opacity: 1; }
+
+    /* ─── TESTIMONIALS ───────────────────────────────────────── */
+    #testimonios { background: var(--cream); }
+    .testimonials-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .testimonial-card {
+      background: #fff;
+      border-radius: 4px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      border-bottom: 3px solid var(--gold);
+    }
+    .stars { color: #f5a623; font-size: 1.2rem; margin-bottom: 0.8rem; }
+    .testimonial-text {
+      color: var(--mid);
+      font-size: 0.97rem;
+      font-style: italic;
+      line-height: 1.75;
+      margin-bottom: 1.2rem;
+    }
+    .testimonial-author {
+      font-weight: 700;
+      color: var(--dark);
+      font-size: 0.92rem;
+    }
+    .testimonial-origin {
+      color: var(--light-text);
+      font-size: 0.83rem;
+    }
+
+    /* ─── CONTACT ────────────────────────────────────────────── */
+    #contacto {
+      background: linear-gradient(135deg, var(--terracotta-dark), #5a1a06);
+      color: #fff;
+      text-align: center;
+    }
+    #contacto .section-title { color: #fff; }
+    #contacto .section-title em { color: var(--gold-light); }
+    #contacto .section-label { color: var(--gold-light); }
+    #contacto .divider {
+      background: linear-gradient(90deg, var(--gold-light), var(--gold));
+      margin: 0 auto 1.8rem;
+    }
+    .contact-text {
+      max-width: 580px;
+      margin: 0 auto 2.5rem;
+      color: #e8d0c0;
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+    .contact-options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .contact-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.9rem 2rem;
+      border-radius: 3px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.25s;
+      letter-spacing: 0.05em;
+    }
+    .contact-btn-whatsapp {
+      background: #25d366;
+      color: #fff;
+    }
+    .contact-btn-whatsapp:hover { background: #1da851; transform: translateY(-2px); }
+    .contact-btn-email {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+    .contact-btn-email:hover { background: rgba(255,255,255,0.25); }
+    .contact-note {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.85rem;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: #180d05;
+      color: #7a6050;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.85rem;
+    }
+    footer .footer-logo {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold-light);
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-photos { order: -1; }
+      .itinerary-grid { grid-template-columns: 1fr; }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 180px;
+      }
+      .gallery-item:nth-child(9) { grid-column: span 1; grid-row: span 1; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 0.8rem 1rem; }
+      .nav-links { display: none; }
+      .hero-content { padding: 1rem; }
+      section { padding: 3.5rem 1rem; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; }
+      .gallery-item:nth-child(1) { grid-column: span 2; }
+      .gallery-item:nth-child(5) { grid-column: span 1; }
+      .btn-outline { margin-left: 0; margin-top: 0.8rem; display: block; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Un recorrido <span>por Roma</span></a>
+    <ul class="nav-links">
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#itinerario">Itinerario</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#testimonios">Opiniones</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-img"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Roma en Español · Guía Privada</p>
+      <h1 class="hero-title">
+        Descubre la<br><em>Ciudad Eterna</em><br>como nunca antes
+      </h1>
+      <p class="hero-sub">
+        Tours personalizados en español para grupos, familias y cruceristas.
+        Una experiencia inolvidable con tu guía italo-cubana.
+      </p>
+      <a href="#contacto" class="btn btn-primary">Pedir presupuesto</a>
+      <a href="#servicios" class="btn btn-outline">Ver servicios</a>
+    </div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section id="nosotros">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-photos">
+          <img src="1000111675.jpg" alt="Grupo de turistas frente al Coliseo de Roma" />
+          <img src="1000111619.jpg" alt="Turistas en Plaza Navona, Roma" />
+          <img src="1000111605.jpg" alt="Grupo feliz en el minibús" />
+        </div>
+        <div class="about-text">
+          <p class="section-label">Quiénes somos</p>
+          <h2 class="section-title">Una familia<br><em>italo-cubana</em><br>a tu servicio</h2>
+          <div class="divider"></div>
+          <p>¡Hola! Somos Desiree, Davide y nuestro pequeño, una familia italo-cubana apasionada por la maravillosa ciudad de Roma.</p>
+          <p>A través de nuestro conocimiento profundo de la Ciudad Eterna, podemos ayudarte a organizar tu viaje de vacaciones de forma personalizada, haciendo que cada momento sea verdaderamente <strong>inolvidable</strong>.</p>
+          <div class="about-highlight">
+            "Nos gustaría poder acompañarte en esta aventura, ya vengas en grupo o en familia, con precios siempre ventajosos y atención personalizada."
+          </div>
+          <p>Siempre puedes pedirnos un presupuesto sin compromiso. ¡Estamos listos para ti!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="container">
+      <p class="section-label">Lo que ofrecemos</p>
+      <h2 class="section-title">Nuestros <em>servicios</em></h2>
+      <div class="divider"></div>
+      <p class="services-intro">
+        Ponemos a vuestra disposición dos servicios diseñados para que aproveches al máximo
+        cada momento en Italia, con toda la comodidad y la calidez de un trato personalizado.
+      </p>
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="service-card-img">
+            <img src="1000111621.jpg" alt="Tour en español por Roma – Panteón" />
+          </div>
+          <div class="service-card-body">
+            <div class="service-card-icon">🏛️</div>
+            <h3 class="service-card-title">City Tour Personalizado</h3>
+            <p class="service-card-text">
+              Descubre Roma en un día en <strong>español</strong>, con panorámica de la ciudad
+              y paradas en los monumentos y plazas más icónicos. Organizamos cada tour
+              directamente con los clientes para que queden lo más satisfechos posible.
+              Servicio de <strong>Tour Líder</strong> disponible: desde tu llegada hasta el
+              final del tour, gestionando logística, horarios, asesoramiento y reservas.
+            </p>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card-img">
+            <img src="IMG-20170603-WA0034.jpg" alt="Transfer desde Civitavecchia para cruceristas" />
+          </div>
+          <div class="service-card-body">
+            <div class="service-card-icon">✈️</div>
+            <h3 class="service-card-title">Transfer Aeropuerto & Puerto</h3>
+            <p class="service-card-text">
+              Servicio de traslado privado desde el <strong>Aeropuerto de Fiumicino</strong>
+              o desde <strong>Civitavecchia</strong> directamente al puerto (ideal si llegas
+              en crucero) o a tu hotel en Roma. Conductor privado, puntualidad garantizada
+              y la comodidad de no tener que preocuparte por nada.
+            </p>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card-img">
+            <img src="1000111624.jpg" alt="Minibús privado con conductor" />
+          </div>
+          <div class="service-card-body">
+            <div class="service-card-icon">🚐</div>
+            <h3 class="service-card-title">Minibús & Furgoneta Privada</h3>
+            <p class="service-card-text">
+              Ponemos a tu disposición un <strong>minibús de hasta 16 plazas</strong> o una
+              furgoneta con conductor privado, que te llevará lo más cerca posible a los
+              monumentos, evitando largos trayectos y ahorrando tiempo valioso de tu visita.
+              Perfecto para grupos y familias.
+            </p>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card-img">
+            <img src="1000111641.jpg" alt="Excursión en grupo por Italia" />
+          </div>
+          <div class="service-card-body">
+            <div class="service-card-icon">👨‍👩‍👧‍👦</div>
+            <h3 class="service-card-title">Grupos & Cruceristas</h3>
+            <p class="service-card-text">
+              Especialistas en recibir <strong>grupos de cruceros</strong> que hacen escala
+              en Civitavecchia. Precios especiales para grupos numerosos, familias y viajes
+              de colegios. Un punto de referencia constante que te acompaña en toda la
+              experiencia, garantizando una visita sin preocupaciones.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ITINERARIO -->
+  <section id="itinerario">
+    <div class="container">
+      <div class="itinerary-grid">
+        <div>
+          <p class="section-label" style="color:var(--gold-light)">City Tour – Un día en Roma</p>
+          <h2 class="section-title">Los monumentos<br>más <em>emblemáticos</em></h2>
+          <div class="divider"></div>
+          <p class="itinerary-intro">
+            Nuestro city tour personalizado incluye una panorámica completa de Roma con paradas
+            en los lugares más significativos. Cada visita se adapta al ritmo y los intereses
+            de tu grupo, siempre en <strong style="color:var(--gold-light)">español</strong>.
+          </p>
+          <ul class="stops-list">
+            <li><span class="stop-num">I</span> Plaza Navona</li>
+            <li><span class="stop-num">II</span> Plaza Venezia</li>
+            <li><span class="stop-num">III</span> Plaza de España</li>
+            <li><span class="stop-num">IV</span> Foros Imperiales</li>
+            <li><span class="stop-num">V</span> Fontana di Trevi</li>
+            <li><span class="stop-num">VI</span> Panteón</li>
+            <li><span class="stop-num">VII</span> Coliseo</li>
+          </ul>
+        </div>
+        <div class="itinerary-img">
+          <img src="1000111604.jpg" alt="El Coliseo de Roma" />
+          <p class="itinerary-img-caption">El Coliseo romano — el símbolo eterno de la Ciudad Eterna</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VEHÍCULOS / VENTAJAS -->
+  <section id="vehiculos">
+    <div class="container">
+      <p class="section-label">¿Por qué elegirnos?</p>
+      <h2 class="section-title">Viaja con <em>tranquilidad</em></h2>
+      <div class="divider"></div>
+      <div class="vehicles-grid">
+        <div class="vehicle-card">
+          <div class="vehicle-icon">🗣️</div>
+          <h3 class="vehicle-title">Guía en Español</h3>
+          <p class="vehicle-text">Toda la experiencia en tu idioma, sin barreras. Roma explicada con pasión y conocimiento local.</p>
+        </div>
+        <div class="vehicle-card">
+          <div class="vehicle-icon">🚐</div>
+          <h3 class="vehicle-title">Transporte Privado</h3>
+          <p class="vehicle-text">Minibús de 16 plazas o furgoneta privada. Conductor dedicado que te lleva lo más cerca posible a cada monumento.</p>
+        </div>
+        <div class="vehicle-card">
+          <div class="vehicle-icon">🗓️</div>
+          <h3 class="vehicle-title">100% Personalizado</h3>
+          <p class="vehicle-text">Cada tour se organiza directamente con los clientes. Tu itinerario, tu ritmo, tus preferencias.</p>
+        </div>
+        <div class="vehicle-card">
+          <div class="vehicle-icon">💬</div>
+          <h3 class="vehicle-title">Punto de Referencia</h3>
+          <p class="vehicle-text">Tour Líder disponible de principio a fin: logística, reservas, asesoramiento y gestión de horarios.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria">
+    <div class="container">
+      <p class="section-label">Momentos reales</p>
+      <h2 class="section-title">Nuestra <em>galería</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="container">
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item" onclick="openLightbox('1000111675.jpg')">
+          <img src="1000111675.jpg" alt="Grupo en el Coliseo" loading="lazy" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('1000111619.jpg')">
+          <img src="1000111619.jpg" alt="Plaza Navona" loading="lazy" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('1000111621.jpg')">
+          <img src="1000111621.jpg" alt="Panteón de Roma" loading="lazy" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('1000111604.jpg')">
+          <img src="1000111604.jpg" alt="Coliseo de Roma" loading="lazy" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('1000111605.jpg')">
+          <img src="1000111605.jpg" alt="Grupo en el autobús" loading="lazy" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('1000111608.jpg')">
+          <img src="1000111608.jpg" alt="Turistas felices" loading="lazy" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('1000111622.jpg')">
+          <img src="1000111622.jpg" alt="Interior histórico en Roma" loading="lazy" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('1000111623.jpg')">
+          <img src="1000111623.jpg" alt="Tour guiado por Roma" loading="lazy" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('1000111641.jpg')">
+          <img src="1000111641.jpg" alt="Excursión en grupo" loading="lazy" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('1000111624.jpg')">
+          <img src="1000111624.jpg" alt="Minibús con turistas" loading="lazy" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('1000111649.jpg')">
+          <img src="1000111649.jpg" alt="Tour líder" loading="lazy" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('1000111661.jpg')">
+          <img src="1000111661.jpg" alt="Guía en Roma" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section id="testimonios">
+    <div class="container">
+      <p class="section-label">Lo que dicen nuestros viajeros</p>
+      <h2 class="section-title">Opiniones <em>reales</em></h2>
+      <div class="divider"></div>
+      <div class="testimonials-wrapper">
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">
+            "Hemos llegado al puerto con MSC, venimos de España y por segunda vez la mejor
+            opción que hay para ver Roma: taxi privado con ruta guiada por Roma en español
+            y regreso al barco. Ha sido económico, serio y honesto, muy profesional.
+            ¡Estamos los 8 ocupantes muy contentos con nuestro conductor Davide!
+            Os recomendamos esta opción 100%."
+          </p>
+          <p class="testimonial-author">Marian Ray Fran</p>
+          <p class="testimonial-origin">España · Crucero MSC</p>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">
+            "Un servicio increíble, Desiree y Davide lo dan todo para que el viaje sea
+            perfecto. La logística impecable, el conocimiento de Roma insuperable y
+            el trato humano y cercano marca la diferencia. ¡Volveremos sin duda!"
+          </p>
+          <p class="testimonial-author">Familia González</p>
+          <p class="testimonial-origin">México · Grupo familiar</p>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">
+            "Llegamos de crucero a Civitavecchia y en un solo día vimos el Coliseo,
+            el Panteón, la Fontana di Trevi y muchísimo más. Todo en español,
+            todo organizado a la perfección. Sin este equipo no habría sido posible."
+          </p>
+          <p class="testimonial-author">Carmen y Roberto</p>
+          <p class="testimonial-origin">Argentina · Crucero Costa</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="container">
+      <p class="section-label">Empieza tu aventura</p>
+      <h2 class="section-title">¿Listo para descubrir<br><em>Roma</em>?</h2>
+      <div class="divider"></div>
+      <p class="contact-text">
+        Escríbenos para recibir tu presupuesto personalizado sin compromiso.
+        Ya viajes en grupo, en familia o como crucerista, encontraremos la opción
+        perfecta para ti. <strong>¡Garantizamos un punto de referencia constante!</strong>
+      </p>
+      <div class="contact-options">
+        <a href="https://wa.me/XXXXXXXXXX?text=Hola!%20Me%20gustar%C3%ADa%20pedir%20un%20presupuesto%20para%20un%20tour%20en%20Roma"
+           class="contact-btn contact-btn-whatsapp" target="_blank" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          WhatsApp
+        </a>
+        <a href="mailto:info@eurovisaroma.com" class="contact-btn contact-btn-email">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          Enviar email
+        </a>
+      </div>
+      <p class="contact-note">Respondemos en menos de 24 horas · Presupuesto siempre sin compromiso</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-logo">Un recorrido por Roma</p>
+    <p>© 2026 Un recorrido por Roma · Desiree & Davide · Roma, Italia</p>
+    <p style="margin-top:0.4rem">Tours en español por la Ciudad Eterna</p>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightboxImg" src="" alt="Foto ampliada" />
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+
+</body>
+</html>
