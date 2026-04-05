@@ -550,6 +550,102 @@
       .gallery-item:nth-child(5) { grid-column: span 1; }
       .btn-outline { margin-left: 0; margin-top: 0.8rem; display: block; text-align: center; }
     }
+
+    /* ─── EXCURSION LIST ─────────────────────────────────────── */
+    .excursion-list {
+      list-style: none;
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .excursion-list li a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--terracotta);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .excursion-list li a:hover { color: var(--terracotta-dark); }
+    .excursion-list li a::before {
+      content: '→';
+      font-size: 0.85rem;
+      color: var(--gold);
+    }
+
+    /* ─── EXCURSION MODAL ────────────────────────────────────── */
+    .excursion-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(20, 10, 4, 0.82);
+      overflow-y: auto;
+      padding: 1.5rem;
+    }
+    .excursion-modal.active { display: flex; align-items: flex-start; justify-content: center; }
+    .excursion-modal-inner {
+      background: var(--cream);
+      border-radius: 6px;
+      max-width: 860px;
+      width: 100%;
+      padding: 2.2rem 2rem;
+      position: relative;
+      margin: auto;
+    }
+    .excursion-modal-close {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: var(--terracotta);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 34px; height: 34px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      line-height: 34px;
+      text-align: center;
+    }
+    .excursion-modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--dark);
+      margin-bottom: 0.6rem;
+      padding-right: 2.5rem;
+    }
+    .excursion-modal-desc {
+      color: var(--mid);
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 1.6rem;
+    }
+    .excursion-photos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.7rem;
+    }
+    .excursion-photos img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 3px;
+      display: block;
+    }
+    .excursion-no-photos {
+      color: var(--light-text);
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+    .excursion-content { display: none; }
+    .excursion-content.active { display: block; }
+    @media (max-width: 600px) {
+      .excursion-modal-inner { padding: 1.5rem 1.2rem; }
+      .excursion-photos { grid-template-columns: 1fr 1fr; }
+      .excursion-photos img { height: 140px; }
+    }
   </style>
 </head>
 <body>
@@ -683,6 +779,27 @@
               de colegios. Un punto de referencia constante que te acompaña en toda la
               experiencia, garantizando una visita sin preocupaciones.
             </p>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card-img">
+            <img src="images/bomarzo/20260404_223841.jpg" alt="Otras excursiones por los alrededores de Roma" />
+          </div>
+          <div class="service-card-body">
+            <div class="service-card-icon">🎒</div>
+            <h3 class="service-card-title">Otras Excursiones</h3>
+            <p class="service-card-text">Ofrecemos servicios de excursiones en el día:</p>
+            <ul class="excursion-list">
+              <li><a href="#" onclick="openExcursion('civitavecchia'); return false;">Tour a pie de Civitavecchia</a></li>
+              <li><a href="#" onclick="openExcursion('bomarzo'); return false;">Parque encantado de Bomarzo</a></li>
+              <li><a href="#" onclick="openExcursion('tuscania'); return false;">Tuscania y Tarquinia</a></li>
+              <li><a href="#" onclick="openExcursion('ostia'); return false;">Ostia antigua</a></li>
+              <li><a href="#" onclick="openExcursion('marmore'); return false;">Cascate delle Marmore e Narni sotterranea</a></li>
+              <li><a href="#" onclick="openExcursion('bagnoreggio'); return false;">Civita de Bagnoregio y Orvieto</a></li>
+              <li><a href="#" onclick="openExcursion('tarocos'); return false;">El Jardín de los Tarocos</a></li>
+              <li><a href="#" onclick="openExcursion('villaeste'); return false;">Villa d'Este</a></li>
+            </ul>
           </div>
         </div>
 
@@ -903,6 +1020,98 @@
     <p style="margin-top:0.4rem">Tours en español por la Ciudad Eterna</p>
   </footer>
 
+  <!-- EXCURSION MODAL -->
+  <div class="excursion-modal" id="excursionModal">
+    <div class="excursion-modal-inner">
+      <button class="excursion-modal-close" onclick="closeExcursion()">✕</button>
+
+      <div class="excursion-content" id="exc-civitavecchia">
+        <h2 class="excursion-modal-title">Tour a pie de Civitavecchia</h2>
+        <p class="excursion-modal-desc">Descubre el encanto del centro histórico de Civitavecchia a pie. Recorre su pintoresco puerto, la imponente Fortezza Michelangela, la catedral y los rincones más auténticos de esta ciudad portuaria que durante siglos fue puerta de entrada a Roma.</p>
+        <div class="excursion-photos">
+          <img src="images/civitavecchia/1000124332.jpg" alt="Civitavecchia" />
+          <img src="images/civitavecchia/1000124340.jpg" alt="Civitavecchia" />
+          <img src="images/civitavecchia/1000124404.jpg" alt="Civitavecchia" />
+          <img src="images/civitavecchia/1000124416.jpg" alt="Civitavecchia" />
+          <img src="images/civitavecchia/1000124439.jpg" alt="Civitavecchia" />
+          <img src="images/civitavecchia/1000124445.jpg" alt="Civitavecchia" />
+          <img src="images/civitavecchia/1000124446.jpg" alt="Civitavecchia" />
+          <img src="images/civitavecchia/1000124451.jpg" alt="Civitavecchia" />
+          <img src="images/civitavecchia/1000124466.jpg" alt="Civitavecchia" />
+          <img src="images/civitavecchia/1000124467.jpg" alt="Civitavecchia" />
+          <img src="images/civitavecchia/1000124468.jpg" alt="Civitavecchia" />
+          <img src="images/civitavecchia/1000124470.jpg" alt="Civitavecchia" />
+        </div>
+      </div>
+
+      <div class="excursion-content" id="exc-bomarzo">
+        <h2 class="excursion-modal-title">Parque encantado de Bomarzo</h2>
+        <p class="excursion-modal-desc">El Sacro Bosco di Bomarzo, conocido como el "Parque de los Monstruos", es uno de los jardines más singulares y misteriosos del mundo. Construido en el siglo XVI por el príncipe Orsini, está poblado de enormes esculturas de piedra que representan seres fantásticos, monstruos y figuras mitológicas entre la vegetación.</p>
+        <div class="excursion-photos">
+          <img src="images/bomarzo/20260404_223841.jpg" alt="Parque de Bomarzo" />
+          <img src="images/bomarzo/20260405_222756.jpg" alt="Parque de Bomarzo" />
+          <img src="images/bomarzo/20260405_223002.jpg" alt="Parque de Bomarzo" />
+        </div>
+      </div>
+
+      <div class="excursion-content" id="exc-tuscania">
+        <h2 class="excursion-modal-title">Tuscania y Tarquinia</h2>
+        <p class="excursion-modal-desc">Un viaje al corazón de la civilización etrusca. Tuscania sorprende con sus majestuosas iglesias medievales y vistas panorámicas sobre la campiña viterbiense. Tarquinia, declarada Patrimonio de la Humanidad por la UNESCO, alberga las necrópolis etruscas más importantes del mundo, con tumbas decoradas con frescos de hace 2.500 años.</p>
+        <div class="excursion-photos">
+          <img src="images/tuscania/Screenshot_20260404_224122_Google.jpg" alt="Tuscania" />
+        </div>
+      </div>
+
+      <div class="excursion-content" id="exc-ostia">
+        <h2 class="excursion-modal-title">Ostia Antigua</h2>
+        <p class="excursion-modal-desc">Ostia Antica es el yacimiento arqueológico mejor conservado de la antigua Roma, más accesible y menos masificado que Pompeya. Pasea por sus calles empedradas, visita las termas, el teatro, las tabernas y los templos de la que fue el gran puerto comercial de Roma durante siglos.</p>
+        <div class="excursion-photos">
+          <img src="images/ostia/20260404_224212.jpg" alt="Ostia Antigua" />
+        </div>
+      </div>
+
+      <div class="excursion-content" id="exc-marmore">
+        <h2 class="excursion-modal-title">Cascate delle Marmore e Narni sotterranea</h2>
+        <p class="excursion-modal-desc">Las Cascate delle Marmore, construidas por los romanos en el año 271 a.C., son una de las cascatas artificiales más altas del mundo con sus 165 metros de caída. Completa la jornada en Narni Sotterranea, donde podrás descender a las entrañas medievales de la ciudad y explorar el misterioso proceso inquisitorial olvidado bajo tierra durante siglos.</p>
+        <div class="excursion-photos">
+          <img src="images/cascate/20260405_222352.jpg" alt="Cascate delle Marmore" />
+        </div>
+      </div>
+
+      <div class="excursion-content" id="exc-bagnoreggio">
+        <h2 class="excursion-modal-title">Civita de Bagnoregio y Orvieto</h2>
+        <p class="excursion-modal-desc">Civita di Bagnoregio, "la ciudad que muere", es un pueblo medieval suspendido sobre una roca de toba volcánica, accesible únicamente por un puente peatonal. Orvieto, encima de su espectacular acantilado, deslumbra con su catedral gótica, sus cuevas etruscas y su famoso vino Orvieto Classico.</p>
+        <div class="excursion-photos">
+          <img src="images/bagnoreggio/Screenshot_20260325_153101_Google.jpg" alt="Civita di Bagnoregio" />
+          <img src="images/bagnoreggio/Screenshot_20260325_153154_Google.jpg" alt="Civita di Bagnoregio" />
+          <img src="images/bagnoreggio/Screenshot_20260325_153213_Google.jpg" alt="Civita di Bagnoregio" />
+        </div>
+      </div>
+
+      <div class="excursion-content" id="exc-tarocos">
+        <h2 class="excursion-modal-title">El Jardín de los Tarocos</h2>
+        <p class="excursion-modal-desc">Il Giardino dei Tarocchi, creado por la escultora franco-estadounidense Niki de Saint Phalle en la Maremma toscana, es un parque escultórico de cuento de hadas. Veintidós enormes esculturas inspiradas en los arcanos mayores del tarot, cubiertas de espejos, cerámica y vidrio de colores, crean un mundo de fantasía y color único en el mundo.</p>
+        <div class="excursion-photos">
+          <img src="images/tarocchi/1000133447.jpg" alt="Jardín de los Tarocos" />
+          <img src="images/tarocchi/1000133449.jpg" alt="Jardín de los Tarocos" />
+          <img src="images/tarocchi/1000133451.jpg" alt="Jardín de los Tarocos" />
+        </div>
+      </div>
+
+      <div class="excursion-content" id="exc-villaeste">
+        <h2 class="excursion-modal-title">Villa d'Este</h2>
+        <p class="excursion-modal-desc">La Villa d'Este en Tivoli, declarada Patrimonio de la Humanidad por la UNESCO, es uno de los jardines renacentistas más espectaculares del mundo. Sus terrazas escalonadas albergan más de 500 fuentes, ninfeos, piscinas y cascadas que crean un paisaje sonoro y visual incomparable. Una visita que combina perfectamente con las ruinas de la Villa Adriana, a pocos minutos de distancia.</p>
+        <div class="excursion-photos">
+          <img src="images/villaeste/1000133473.jpg" alt="Villa d'Este" />
+          <img src="images/villaeste/1000133475.jpg" alt="Villa d'Este" />
+          <img src="images/villaeste/1000133477.jpg" alt="Villa d'Este" />
+          <img src="images/villaeste/1000133479.jpg" alt="Villa d'Este" />
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <!-- LIGHTBOX -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <button class="lightbox-close" onclick="closeLightbox()">✕</button>
@@ -910,6 +1119,21 @@
   </div>
 
   <script>
+    function openExcursion(id) {
+      document.querySelectorAll('.excursion-content').forEach(el => el.classList.remove('active'));
+      const content = document.getElementById('exc-' + id);
+      if (content) content.classList.add('active');
+      document.getElementById('excursionModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeExcursion() {
+      document.getElementById('excursionModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('excursionModal').addEventListener('click', function(e) {
+      if (e.target === this) closeExcursion();
+    });
+
     function openLightbox(src) {
       document.getElementById('lightboxImg').src = src;
       document.getElementById('lightbox').classList.add('active');
