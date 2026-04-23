@@ -1,0 +1,37 @@
+name: Deploy to cdmon
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Entorno de destino'
+        required: true
+        default: 'produccion'
+        type: choice
+        options:
+          - produccion
+
+jobs:
+  deploy:
+    name: Subir archivos via FTP
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Deploy via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./
+          server-dir: /public_html/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/CLAUDE.md
+            **/texto.txt
+            **/textos/**
+            **/.gitignore
